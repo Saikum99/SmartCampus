@@ -1,0 +1,55 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.13.35828.75 d17.13
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Smart_Campus.API", "Smart_Campus.API.csproj", "{DA8A30B8-47C4-4DBB-A475-D09055B7EC2E}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Smart_Campus.Domain", "..\Smart_Campus.Domain\Smart_Campus.Domain.csproj", "{0021AE7D-0EDC-4A21-B50C-C735AFACB629}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Smart_Campus.Services", "..\Smart_Campus.Services\Smart_Campus.Services.csproj", "{3F7773B4-5447-4693-B7DE-F58C6CFE719E}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Smart_Campus.Infrastructure", "..\Smart_Campus.Infrastructure\Smart_Campus.Infrastructure.csproj", "{0593C541-C9FD-43FC-A58A-DD248A2D778C}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Smart_Campus.Models", "..\Smart_Campus.Models\Smart_Campus.Models.csproj", "{1DFC8E5F-59DF-47DE-A14E-E338BB97DC95}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Smart_Campus.Utilis", "..\Smart_Campus.Utilis\Smart_Campus.Utilis.csproj", "{98B667F0-DC7A-4C12-BEE7-44EE44642801}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{DA8A30B8-47C4-4DBB-A475-D09055B7EC2E}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{DA8A30B8-47C4-4DBB-A475-D09055B7EC2E}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{DA8A30B8-47C4-4DBB-A475-D09055B7EC2E}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{DA8A30B8-47C4-4DBB-A475-D09055B7EC2E}.Release|Any CPU.Build.0 = Release|Any CPU
+		{0021AE7D-0EDC-4A21-B50C-C735AFACB629}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{0021AE7D-0EDC-4A21-B50C-C735AFACB629}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{0021AE7D-0EDC-4A21-B50C-C735AFACB629}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{0021AE7D-0EDC-4A21-B50C-C735AFACB629}.Release|Any CPU.Build.0 = Release|Any CPU
+		{3F7773B4-5447-4693-B7DE-F58C6CFE719E}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{3F7773B4-5447-4693-B7DE-F58C6CFE719E}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{3F7773B4-5447-4693-B7DE-F58C6CFE719E}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{3F7773B4-5447-4693-B7DE-F58C6CFE719E}.Release|Any CPU.Build.0 = Release|Any CPU
+		{0593C541-C9FD-43FC-A58A-DD248A2D778C}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{0593C541-C9FD-43FC-A58A-DD248A2D778C}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{0593C541-C9FD-43FC-A58A-DD248A2D778C}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{0593C541-C9FD-43FC-A58A-DD248A2D778C}.Release|Any CPU.Build.0 = Release|Any CPU
+		{1DFC8E5F-59DF-47DE-A14E-E338BB97DC95}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{1DFC8E5F-59DF-47DE-A14E-E338BB97DC95}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{1DFC8E5F-59DF-47DE-A14E-E338BB97DC95}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{1DFC8E5F-59DF-47DE-A14E-E338BB97DC95}.Release|Any CPU.Build.0 = Release|Any CPU
+		{98B667F0-DC7A-4C12-BEE7-44EE44642801}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{98B667F0-DC7A-4C12-BEE7-44EE44642801}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{98B667F0-DC7A-4C12-BEE7-44EE44642801}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{98B667F0-DC7A-4C12-BEE7-44EE44642801}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {A7041A02-D705-48A2-940A-2C4BE7A6C8DA}
+	EndGlobalSection
+EndGlobal

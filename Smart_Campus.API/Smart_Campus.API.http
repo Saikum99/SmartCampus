@@ -1,0 +1,6 @@
+@Smart_Campus.API_HostAddress = http://localhost:5027
+
+GET {{Smart_Campus.API_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
