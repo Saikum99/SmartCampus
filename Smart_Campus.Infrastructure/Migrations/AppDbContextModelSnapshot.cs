@@ -258,7 +258,7 @@ namespace Smart_Campus.Infrastructure.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("ChairMans");
+                    b.ToTable("ChairMans", (string)null);
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRoleClaim<string>", b =>

@@ -1,11 +1,10 @@
 ﻿
-using Smart_Campus.Utilis;
-
 namespace Smart_Campus.Services.Interfaces
 {
     public interface IApplicationServices
     {
-        Task<Status> Login(string Email,string password);
-        Task<Status> Logout();
+        Task<object> Login(string Email,string password);
+        Task<object> ResetPassword(string Email, string OldPassword, string NewPassword);
+        Task<object> ForgotPassword(string Email, string NewPassword);
     }
 }

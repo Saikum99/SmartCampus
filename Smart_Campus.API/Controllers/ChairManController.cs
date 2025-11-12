@@ -1,21 +1,47 @@
-﻿using Microsoft.AspNetCore.Http;
+﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Smart_Campus.Models.Admin;
+using Smart_Campus.Models.AdmissionUsers;
 using Smart_Campus.Services.Interfaces;
-using Smart_Campus.Utilis;
-using System.Threading.Tasks;
+using System.Net;
 
 namespace Smart_Campus.API.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
-    public class ChairManController(IChariManServices chariManServices) : ControllerBase
+    [Authorize(Roles = "Chairman")]
+    public class ChairManController(IChariManServices chariManServices, IAdmissionServices admissionServices) : ControllerBase
     {
         private readonly IChariManServices _chariManServices = chariManServices;
-        [HttpPost]
-        public async Task<Status> UpdateChairman(UpdateChairman chairman)
+        private readonly IAdmissionServices _admissionServices = admissionServices;
+        [HttpPost("UpdateChairman")]
+        public async Task<object> UpdateChairman(string CurrentEmail, UpdateChairman chairman)
         {
-            return await _chariManServices.UpdateChariman(chairman);
+            return await _chariManServices.UpdateChariman(CurrentEmail, chairman);
+        }
+        [HttpPost("CreateAdmissionUser")]
+        public async Task<object> CreateAdmissionUser(AdmissionDTO chairman)
+        {
+            if (ModelState.IsValid)
+            {
+                return await _admissionServices.CreateAdmissionUser(chairman);
+            }
+            return new
+            {
+                StatusCode = Convert.ToInt32(HttpStatusCode.BadRequest),
+                StatusMessage = "Please provide all the required fields"
+            };
+        }
+
+        [HttpPost("DeleteAdmissionUser")]
+        public async Task<object> DeleteAdmissionUser(string Id)
+        {
+            return await _admissionServices.DeleteAdmissionUser(Id);
+        }
+        [HttpPost("GetAllAdmissionUser")]
+        public async Task<object> GetAllAdmissionUser(string ChairManId)
+        {
+            return await _admissionServices.GetAllAdmissionUser(ChairManId);
         }
     }
 }

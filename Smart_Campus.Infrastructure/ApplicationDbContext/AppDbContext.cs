@@ -11,5 +11,6 @@ namespace Smart_Campus.Infrastructure.ApplicationDbContext
         {
         }
         public DbSet<ChairMan> ChairMans { get; set; }
+        public DbSet<AdmissionUser> AdmissionUsers { get; set; }
     }
 }

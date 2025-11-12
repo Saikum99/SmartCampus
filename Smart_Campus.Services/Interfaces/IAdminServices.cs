@@ -1,12 +1,10 @@
-﻿
-using Smart_Campus.Models.Admin;
-using Smart_Campus.Utilis;
+﻿using Smart_Campus.Models.Admin;
 
 namespace Smart_Campus.Services.Interfaces
 {
     public interface IAdminServices
     {
-        Task<Status> CreateChariman(ChairManDTO chairManDTO);
-        Task<Status> DeleteChariman(string id);
+        Task<object> CreateChariman(ChairManDTO chairManDTO);
+        Task<object> DeleteChariman(string id);
     }
 }

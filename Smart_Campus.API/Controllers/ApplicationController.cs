@@ -1,7 +1,5 @@
-﻿using Microsoft.AspNetCore.Http;
-using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Mvc;
 using Smart_Campus.Services.Interfaces;
-using Smart_Campus.Utilis;
 
 namespace Smart_Campus.API.Controllers
 {
@@ -10,10 +8,20 @@ namespace Smart_Campus.API.Controllers
     public class ApplicationController(IApplicationServices applicationServices) : ControllerBase
     {
         private readonly IApplicationServices _applicationServices = applicationServices;
-        [HttpPost]
-        public async Task<Status> Login(string Email, string password)
+        [HttpPost("Login")]
+        public async Task<object> Login(string Email, string password)
         {
             return await _applicationServices.Login(Email, password);
+        }
+        [HttpPost("ResetPassword")]
+        public async Task<object> ResetPassword(string Email, string OldPassword, string NewPassword)
+        {
+            return await _applicationServices.ResetPassword(Email, OldPassword, NewPassword);
+        }
+        [HttpPost("ForgotPassword")]
+        public async Task<object> ForgotPassword(string Email, string NewPassword)
+        {
+            return await _applicationServices.ForgotPassword(Email, NewPassword);
         }
     }
 }

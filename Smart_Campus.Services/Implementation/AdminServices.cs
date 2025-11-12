@@ -4,7 +4,6 @@ using Smart_Campus.Domain;
 using Smart_Campus.Infrastructure.ApplicationDbContext;
 using Smart_Campus.Models.Admin;
 using Smart_Campus.Services.Interfaces;
-using Smart_Campus.Utilis;
 using System.Net;
 
 namespace Smart_Campus.Services.Implementation
@@ -14,15 +13,15 @@ namespace Smart_Campus.Services.Implementation
         private readonly AppDbContext _appDbContext = appDbContext;
         private readonly UserManager<IdentityUser> _userManager = userManager;
         private readonly RoleManager<IdentityRole> _roleManager = roleManager;
-        public async Task<Status> CreateChariman(ChairManDTO chairManDTO)
+        public async Task<object> CreateChariman(ChairManDTO chairManDTO)
         {
             IdentityUser user = new IdentityUser
             {
-                UserName = chairManDTO.Email,
+                UserName = chairManDTO.FirstName + chairManDTO.LastName,
                 Email = chairManDTO.Email,
                 PhoneNumber = chairManDTO.PhoneNumber,
             };
-            var res = await _userManager.CreateAsync(user, chairManDTO.Password);
+            var res = await _userManager.CreateAsync(user, chairManDTO.Password ?? "");
             if (res.Succeeded)
             {
                 IdentityRole role = new IdentityRole
@@ -46,20 +45,20 @@ namespace Smart_Campus.Services.Implementation
                 await _appDbContext.ChairMans.AddAsync(chairMan);
                 int IsCharimanSaved = await _appDbContext.SaveChangesAsync();
                 if(IsCharimanSaved > 0)
-                return new Status
+                return new
                 {
                     StatusCode = Convert.ToInt32(HttpStatusCode.OK),
                     StatusMessage = "Chairman Successfully created"
                 };
             }                                                   
-            return new Status
+            return new
             {
                 StatusCode = Convert.ToInt32(HttpStatusCode.BadRequest),
                 StatusMessage = res.Errors?.Select(s => s.Description)?.FirstOrDefault()?.ToString()
             };
         }
 
-        public  async Task<Status> DeleteChariman(string id)
+        public  async Task<object> DeleteChariman(string id)
         {
             IdentityUser? user = await _userManager.FindByIdAsync(id);
             if(user is not null)
@@ -72,19 +71,19 @@ namespace Smart_Campus.Services.Implementation
                     _appDbContext.ChairMans.Remove(chairMan);
                     int DeleteStatus = await _appDbContext.SaveChangesAsync();
                     if (DeleteStatus > 0)
-                        return new Status
+                        return new
                         {
                             StatusCode = Convert.ToInt32(HttpStatusCode.OK),
                             StatusMessage = "Chairman Successfully deleted"
                         };
                 }
-                return new Status
+                return new
                 {
                     StatusCode = Convert.ToInt32(HttpStatusCode.BadRequest),
                     StatusMessage = res.Errors?.Select(s => s.Description)?.FirstOrDefault()?.ToString()
                 };
             }
-            return new Status
+            return new
             {
                 StatusCode = Convert.ToInt32(HttpStatusCode.BadRequest),
                 StatusMessage = "Chairman not found"

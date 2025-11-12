@@ -1,6 +1,4 @@
 ﻿
-using System.ComponentModel.DataAnnotations;
-
 namespace Smart_Campus.Models.Admin
 {
     public class UpdateChairman

@@ -3,6 +3,7 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi.Models;
+using Smart_Campus.Domain;
 using Smart_Campus.Infrastructure.ApplicationDbContext;
 using Smart_Campus.Services.Implementation;
 using Smart_Campus.Services.Interfaces;

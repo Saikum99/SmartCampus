@@ -1,11 +1,9 @@
-﻿
-using Smart_Campus.Models.Admin;
-using Smart_Campus.Utilis;
+﻿using Smart_Campus.Models.Admin;
 
 namespace Smart_Campus.Services.Interfaces
 {
     public interface IChariManServices
     {
-        Task<Status> UpdateChariman(UpdateChairman chairMan);
+        Task<object> UpdateChariman(string Email,UpdateChairman chairMan);
     }
 }
