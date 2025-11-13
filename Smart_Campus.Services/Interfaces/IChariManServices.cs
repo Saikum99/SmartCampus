@@ -4,6 +4,7 @@ namespace Smart_Campus.Services.Interfaces
 {
     public interface IChariManServices
     {
-        Task<object> UpdateChariman(string Email,UpdateChairman chairMan);
+        Task<object> UpdateChariman(string UserId, UpdateChairman chairMan);
+        Task<object> UpdateCharimanEF(string UserId, UpdateChairman chairMan);
     }
 }

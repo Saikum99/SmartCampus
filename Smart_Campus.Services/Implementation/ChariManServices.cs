@@ -1,9 +1,12 @@
 ﻿using Microsoft.AspNetCore.Identity;
+using Microsoft.Data.SqlClient;
 using Microsoft.EntityFrameworkCore;
 using Smart_Campus.Domain;
 using Smart_Campus.Infrastructure.ApplicationDbContext;
 using Smart_Campus.Models.Admin;
 using Smart_Campus.Services.Interfaces;
+using System.Data.SqlTypes;
+using System.Diagnostics;
 using System.Net;
 
 namespace Smart_Campus.Services.Implementation
@@ -12,9 +15,37 @@ namespace Smart_Campus.Services.Implementation
     {
         private readonly AppDbContext _appDbContext = appDbContext;
         private readonly UserManager<IdentityUser> _userManager = userManager;
-        public async Task<object> UpdateChariman(string Email, UpdateChairman chairMan)
+        public async Task<object> UpdateChariman(string UserId, UpdateChairman chairMan)
         {
-            IdentityUser? user = await _userManager.FindByEmailAsync(Email);
+            var parameters = new[]
+            {
+                new SqlParameter("@UserId", UserId),
+                new SqlParameter("@FirstName", chairMan.FirstName?? SqlString.Null),
+                new SqlParameter("@LastName", chairMan.LastName ?? SqlString.Null),
+                new SqlParameter("@Email", chairMan.Email ?? SqlString.Null),
+                new SqlParameter("@PhoneNumber", chairMan.PhoneNumber ?? SqlString.Null),
+                new SqlParameter("@CollegeName", chairMan.CollegeName ?? SqlString.Null),
+                new SqlParameter("@Operation", "Update")
+            };
+            int effecedRows = await _appDbContext.Database.ExecuteSqlRawAsync("EXEC ChairmanServices @UserId,@FirstName,@LastName,@Email,@PhoneNumber,@CollegeName,@Operation", parameters);
+            if (effecedRows > 0)
+            {
+                return new
+                {
+                    StatusCode = Convert.ToInt32(HttpStatusCode.OK),
+                    StatusMessage = "Chairman Successfully updated",
+                };
+            }
+            return new
+            {
+                StatusCode = Convert.ToInt32(HttpStatusCode.BadRequest),
+                StatusMessage = "Something went wrong"
+            };
+
+        }
+        public async Task<object> UpdateCharimanEF(string UserId, UpdateChairman chairMan)
+        {
+            IdentityUser? user = await _userManager.FindByIdAsync(UserId);
             if(user is not null)
             {
                 user.PhoneNumber = chairMan.PhoneNumber;

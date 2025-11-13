@@ -18,6 +18,7 @@ builder.Services.AddIdentity<IdentityUser, IdentityRole>().AddEntityFrameworkSto
 builder.Services.AddScoped<IApplicationServices, ApplicationServices>();
 builder.Services.AddScoped<IAdminServices, AdminServices>();
 builder.Services.AddScoped<IChariManServices, ChariManServices>();
+builder.Services.AddScoped<IAdmissionServices, AdmissionServices>();
 var jwtSettings = builder.Configuration.GetSection("JwtSettings");
 
 // Configure Authentication
